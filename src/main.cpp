@@ -1,33 +1,25 @@
 #include <iostream>
-#include <string>
-#include "Player.h"
-#include "Exceptions.h"
+#include <memory>
+#include "Casino.h"
+#include "Input.h"
+
+class TestGame : public Game {
+public:
+    void play(Player& player) override {
+        std::cout << "Postaw zaklad: ";
+        int bet = Input::readBet();
+        player.getWallet().withdraw(bet); 
+        player.getWallet().add(10); 
+        std::cout << "Przegrales " << bet << " zl.\n";
+        std::cout << "Otrzymujesz 10 zl pocieszenia. Nowe saldo: " << player.getWallet() << "\n";
+    }
+    std::string name() const override { return "Gra testowa"; }
+    std::string rules() const override { return "Stawiasz i zawsze przegrywasz."; }
+};
 
 int main() {
-    std::string name;
-    std::cout << "Podaj swoje imie: ";
-    std::getline(std::cin, name);
-    if (name.empty()) {
-        name = "Gracz";   
-    }
-
-    Player p(name, 1000);
-    std::cout << p.getName() << " ma " << p.getWallet() << "\n";
-
-    p.getWallet().add(500);
-    std::cout << "Po dodaniu 500: " << p.getWallet() << "\n";
-
-    try {
-        p.getWallet().withdraw(5000);
-    } catch (const InsufficientFundsException& e) {
-        std::cout << "Blad: " << e.what() << "\n";
-    }
-
-    try {
-        p.getWallet().add(-10);
-    } catch (const InvalidInputException& e) {
-        std::cout << "Blad: " << e.what() << "\n";
-    }
-
+    Casino casino;
+    casino.addGame(std::make_unique<TestGame>());
+    casino.run();
     return 0;
 }

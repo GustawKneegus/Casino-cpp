@@ -34,3 +34,9 @@ std::ostream& operator<<(std::ostream& os, const Wallet& wallet) {
     os << wallet.getBalance() << " zl";
     return os;
 }
+
+Wallet& Wallet::operator+=(int amount) {
+    add(amount);
+    return *this;
+}
+
