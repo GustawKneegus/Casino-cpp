@@ -4,16 +4,16 @@
 
 class Player {
 private:
-    std::string name_;
-    Wallet wallet_;
+    std::string name;
+    Wallet wallet;  
 
 public:
     Player();
     Player(const std::string& name, int startBalance);
 
-    const std::string& getName() const;
-    void setName(const std::string& name);
+    std::string getName() const;
+    void setName(const std::string& newName);
 
-    Wallet& getWallet();
-    const Wallet& getWallet() const;
+    Wallet& getWallet();              
+    const Wallet& getWallet() const;  
 };

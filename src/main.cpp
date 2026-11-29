@@ -1,17 +1,33 @@
 #include <iostream>
+#include <string>
 #include "Player.h"
 #include "Exceptions.h"
 
 int main() {
-    Player p("Jan", 100);
-    std::cout << p.getWallet() << "\n";
+    std::string name;
+    std::cout << "Podaj swoje imie: ";
+    std::getline(std::cin, name);
+    if (name.empty()) {
+        name = "Gracz";   
+    }
+
+    Player p(name, 1000);
+    std::cout << p.getName() << " ma " << p.getWallet() << "\n";
+
+    p.getWallet().add(500);
+    std::cout << "Po dodaniu 500: " << p.getWallet() << "\n";
 
     try {
-        p.getWallet() -= 500;
+        p.getWallet().withdraw(5000);
     } catch (const InsufficientFundsException& e) {
         std::cout << "Blad: " << e.what() << "\n";
-        p.getWallet().borrow(300);
     }
-    std::cout << p.getWallet() << "\n";
+
+    try {
+        p.getWallet().add(-10);
+    } catch (const InvalidInputException& e) {
+        std::cout << "Blad: " << e.what() << "\n";
+    }
+
     return 0;
 }

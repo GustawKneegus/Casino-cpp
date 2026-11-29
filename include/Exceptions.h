@@ -1,21 +1,11 @@
 #pragma once
-#include <stdexcept>
-#include <string>
 
-class InsufficientFundsException : public std::runtime_error {
+class InsufficientFundsException {
 public:
-    explicit InsufficientFundsException(const std::string& msg)
-        : std::runtime_error(msg) {}
+    const char* what() const { return "Za malo srodkow na koncie."; }
 };
 
-class InvalidBetException : public std::runtime_error {
+class InvalidInputException {
 public:
-    explicit InvalidBetException(const std::string& msg)
-        : std::runtime_error(msg) {}
-};
-
-class LoanLimitException : public std::runtime_error {
-public:
-    explicit LoanLimitException(const std::string& msg)
-        : std::runtime_error(msg) {}
+    const char* what() const { return "Nieprawidlowa wartosc lub wybor."; }
 };

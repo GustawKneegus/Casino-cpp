@@ -1,12 +1,22 @@
 #include "Player.h"
 
-Player::Player() : name_("Gracz"), wallet_() {}
+Player::Player() : name("Gracz"), wallet() {}
 
 Player::Player(const std::string& name, int startBalance)
-    : name_(name), wallet_(startBalance) {}
+    : name(name), wallet(startBalance) {}
 
-const std::string& Player::getName() const { return name_; }
-void Player::setName(const std::string& name) { name_ = name; }
+std::string Player::getName() const {
+    return name;
+}
 
-Wallet& Player::getWallet() { return wallet_; }
-const Wallet& Player::getWallet() const { return wallet_; }
+void Player::setName(const std::string& newName) {
+    name = newName;
+}
+
+Wallet& Player::getWallet() {
+    return wallet;
+}
+
+const Wallet& Player::getWallet() const {
+    return wallet;
+}
