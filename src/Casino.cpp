@@ -22,7 +22,7 @@ void Casino::showMenu() const {
 }
 
 void Casino::run() {
-    std::cout << "=========== Witaj w Ca$sha Blancka! ==========\nPodaj swoje imie: ";
+    std::cout << "======================== Witaj w Ca$sha Blancka! ================\nPodaj swoje imie: ";
     player = Player(Input::readName(), START_BALANCE);
 
     while (player.getWallet().getBalance() > 0) {
@@ -34,7 +34,7 @@ void Casino::run() {
                 return;
             }
             Game& game = *games[choice - 1];
-            std::cout << "\n=== " << game.name() << " ===\n"
+            std::cout << "\n================= " << game.name() << " ================= \n"
                       << game.rules() << "\n";
             game.play(player);      // POLIMORFIZM
         } catch (const InvalidInputException& e) {
@@ -43,5 +43,5 @@ void Casino::run() {
             std::cout << "Blad: " << e.what() << "\n";
         }
     }
-    std::cout << "\nSaldo wynosi 0 zl. Może czas do domu..\n";
+    std::cout << "\nDziekujemy za gre i zyczymy Powodzenia nastepnym razem!\n\n";
 }
