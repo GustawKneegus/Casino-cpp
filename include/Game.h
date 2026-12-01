@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include "Player.h"
+const int WIN_GOAL = 100000;
 
 class Game {
 public:

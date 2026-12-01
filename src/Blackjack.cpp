@@ -256,6 +256,9 @@ void Blackjack::play(Player& player) {
             std::cout << "\nNie masz juz srodkow.\n";
             return;
         }
+         if (player.getWallet().getBalance() >= WIN_GOAL) {
+            return;     
+        }
         atTable = Input::readPlayAgain();
     }
 }

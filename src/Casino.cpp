@@ -31,7 +31,7 @@ void Casino::run() {
     std::cout << "============================================= Witaj w Ca$sha Blancka! =============================================\nPodaj swoje imie: ";
     player = Player(Input::readName(), START_BALANCE);
 
-    while (player.getWallet().getBalance() > 0) {
+        while (player.getWallet().getBalance() > 0 && player.getWallet().getBalance() < WIN_GOAL) { {
         showMenu();
         try {
             int choice = Input::readInt(0, static_cast<int>(games.size()));
@@ -49,5 +49,11 @@ void Casino::run() {
             std::cout << "Blad: " << e.what() << "\n";
         }
     }
+        if (player.getWallet().getBalance() >= WIN_GOAL) {
+        std::cout << "\n\"Glupi ma zawsze szczescie, a Tobie już dziekujemy za gre w naszym kasynie\"\n"
+                  << "                                        - Pit Boss Bobby Johnson\n\n\n\n                                              Gratulacje! Osiagnales wygrana w wysokosci " << player.getWallet() << "!\n";
+        return;
+        }
     std::cout << "\nDziekujemy za gre i zyczymy Powodzenia nastepnym razem!\n\n";
+        }
 }

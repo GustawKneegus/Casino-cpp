@@ -8,7 +8,7 @@ Konsolowe kasyno napisane w C++17. Gracz zaczyna z saldem **1000 zł** i może z
 - **ruletka europejska** (jedno zero): zakłady na liczbę, kolor, parzystość, tuzin oraz niskie/wysokie, z animacją zwalniającego koła,
 - **blackjack**: 6 talii tasowanych przed każdym rozdaniem, akcje Hit / Stand / Double / Split, wypłata blackjacka 3:2, krupier dobiera do 17, karty rysowane w ASCII, stopniowe odkrywanie kart krupiera,
 - walidacja danych wejściowych oraz obsługa błędów za pomocą wyjątków,
-- koniec gry, gdy saldo spadnie do zera lub gracz osiagnie milion zl
+- koniec gry, gdy saldo spadnie do zera lub gracz osiagnie sto tysiecy zl
 
 ## Zasady gier
 

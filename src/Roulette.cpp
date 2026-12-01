@@ -177,6 +177,9 @@ void Roulette::play(Player& player) {
             std::cout << "\nSaldo wynosi 0 zl. Moze czas do domu..\n";
             return;
         }
+        if (player.getWallet().getBalance() >= WIN_GOAL) {
+            return;     
+        }
         atTable = Input::readPlayAgain();
     }
 }
