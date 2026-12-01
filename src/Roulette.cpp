@@ -34,7 +34,7 @@ std::string Roulette::name() const {
 
 std::string Roulette::rules() const {
     return "Jedno zero. Zero przegrywa wszystko poza zakladem na 0.\n"
-           "Liczba x36, kolor x2, parzystosc x2, niskie/wysokie x2, tuzin x3.";
+           "Liczba x36, kolor x2, parzyste/nieparzyste x2, niskie/wysokie x2, tuzin x3.";
 }
 
 void Roulette::playRound(Player& player) {
@@ -79,9 +79,10 @@ void Roulette::playRound(Player& player) {
 
     int bet = Input::readBet(player.getWallet());   
     player.getWallet().withdraw(bet);
+    
 
     int result = spin();
-    std::cout << "\nKulka wpada na: " << result
+    std::cout << "\n ======================================= wynik zakladu =======================================\n                                    Kulka wpada na: " << result
               << " (" << colorName(result) << ")\n";
 
     bool win = false;

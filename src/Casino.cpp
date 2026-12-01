@@ -8,12 +8,18 @@ const int START_BALANCE = 1000;
 
 Casino::Casino() : player() {}
 
-void Casino::addGame(std::unique_ptr<Game> game) {
-    games.push_back(std::move(game));
+Casino::~Casino() {
+    for (size_t i = 0; i < games.size(); i++) {
+        delete games[i];
+    }
+}
+
+void Casino::addGame(Game* game) {
+    games.push_back(game);
 }
 
 void Casino::showMenu() const {
-    std::cout << "\n--- MENU ---\n";
+    std::cout << "\n------------------------------------------------------- MENU -------------------------------------------------------\n";
     std::cout << player.getName() << ", saldo: " << player.getWallet() << "\n";
     for (size_t i = 0; i < games.size(); i++) {
         std::cout << "[" << i + 1 << "] " << games[i]->name() << "\n";
@@ -22,7 +28,7 @@ void Casino::showMenu() const {
 }
 
 void Casino::run() {
-    std::cout << "======================== Witaj w Ca$sha Blancka! ================\nPodaj swoje imie: ";
+    std::cout << "============================================= Witaj w Ca$sha Blancka! =============================================\nPodaj swoje imie: ";
     player = Player(Input::readName(), START_BALANCE);
 
     while (player.getWallet().getBalance() > 0) {
@@ -34,9 +40,9 @@ void Casino::run() {
                 return;
             }
             Game& game = *games[choice - 1];
-            std::cout << "\n================= " << game.name() << " ================= \n"
+            std::cout << "\n================================================ " << game.name() << " ================================================\n \n"
                       << game.rules() << "\n";
-            game.play(player);      // POLIMORFIZM
+            game.play(player);      
         } catch (const InvalidInputException& e) {
             std::cout << "Blad: " << e.what() << "\n";
         } catch (const InsufficientFundsException& e) {

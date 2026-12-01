@@ -6,13 +6,17 @@
 
 class Casino {
 private:
-    std::vector<std::unique_ptr<Game>> games;   
+    std::vector<Game*> games;   
     Player player;
 
     void showMenu() const;
 
 public:
     Casino();
-    void addGame(std::unique_ptr<Game> game);
+    ~Casino();
+    Casino(const Casino&) = delete;
+    Casino& operator=(const Casino&) = delete;
+
+    void addGame(Game* game);
     void run();
 };
