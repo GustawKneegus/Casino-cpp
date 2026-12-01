@@ -24,7 +24,7 @@ int wheelIndex(int number) {
 
 void animateSpin(int result) {
     const int N = 37;        
-    const int STEPS = 36;    
+    const int STEPS = 82;     //dlugosc animacja  
     const int target = wheelIndex(result);
     const int start = ((target - STEPS) % N + N) % N;
 
@@ -42,11 +42,11 @@ void animateSpin(int result) {
 
         // opoznienie rosnie: 25 ms na poczatku, ok. 375 ms na koncu
         double t = static_cast<double>(step) / STEPS;
-        int delay = 25 + static_cast<int>(350 * t * t * t);
+        int delay = 25 + static_cast<int>(420 * t * t * t); 
         std::this_thread::sleep_for(std::chrono::milliseconds(delay));
     }
     std::cout << "\n";
-    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(1500));
 }
 
 } // namespace
