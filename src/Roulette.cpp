@@ -2,6 +2,54 @@
 #include "Input.h"
 #include "Exceptions.h"
 #include <iostream>
+#include <iomanip>
+#include <thread>
+#include <chrono>
+namespace {
+
+
+const int WHEEL[37] = {0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36,
+                       11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9,
+                       22, 18, 29, 7, 28, 12, 35, 3, 26};
+
+int wheelIndex(int number) {
+    for (int i = 0; i < 37; i++) {
+        if (WHEEL[i] == number) {
+            return i;
+        }
+    }
+    return 0;
+}
+
+
+void animateSpin(int result) {
+    const int N = 37;        
+    const int STEPS = 36;    
+    const int target = wheelIndex(result);
+    const int start = ((target - STEPS) % N + N) % N;
+
+    std::cout << "\nKulka sie kreci...\n\n";
+    for (int step = 0; step <= STEPS; step++) {
+        int center = (start + step) % N;
+        std::cout << "\r  ";
+        for (int offset = -4; offset <= 4; offset++) {
+            int number = WHEEL[((center + offset) % N + N) % N];
+            char left = (offset == 0) ? '[' : ' ';
+            char right = (offset == 0) ? ']' : ' ';
+            std::cout << left << std::setw(2) << number << right << "  ";
+        }
+        std::cout << std::flush;
+
+        // opoznienie rosnie: 25 ms na poczatku, ok. 375 ms na koncu
+        double t = static_cast<double>(step) / STEPS;
+        int delay = 25 + static_cast<int>(350 * t * t * t);
+        std::this_thread::sleep_for(std::chrono::milliseconds(delay));
+    }
+    std::cout << "\n";
+    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+}
+
+} // namespace
 
 Roulette::Roulette() : engine(std::random_device{}()) {}
 
@@ -82,6 +130,7 @@ void Roulette::playRound(Player& player) {
     
 
     int result = spin();
+    animateSpin(result);
     std::cout << "\n ======================================= wynik zakladu =======================================\n                                    Kulka wpada na: " << result
               << " (" << colorName(result) << ")\n";
 
