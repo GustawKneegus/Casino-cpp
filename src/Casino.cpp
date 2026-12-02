@@ -28,7 +28,7 @@ void Casino::showMenu() const {
 }
 
 void Casino::run() {
-    std::cout << "============================================= Witaj w Ca$sha Blancka! =============================================\nPodaj swoje imie: ";
+    std::cout << "============================================= Witaj w Ca$ha Blancka! =============================================\nPodaj swoje imie: ";
     player = Player(Input::readName(), START_BALANCE);
 
         while (player.getWallet().getBalance() > 0 && player.getWallet().getBalance() < WIN_GOAL) { {
@@ -39,7 +39,7 @@ void Casino::run() {
                 std::cout << "Do zobaczenia, " << player.getName() << "!\n";
                 return;
             }
-            Game& game = *games[choice - 1];
+            Game& game = *games[choice - 1];  //wybor gry z wektora games
             std::cout << "\n================================================ " << game.name() << " ================================================\n \n"
                       << game.rules() << "\n";
             game.play(player);      

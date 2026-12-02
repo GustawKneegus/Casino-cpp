@@ -6,11 +6,11 @@ private:
     int balance;
 
 public:
-    Wallet();                  
-    Wallet(int startBalance); 
+    Wallet(); //domyslny                 
+    Wallet(int startBalance); //parametryczny
 
     int getBalance() const;
-    void add(int amount);
+    void add(int amount);  //operacje na obiektach
     void withdraw(int amount);
     Wallet& operator+=( int amount);
 };

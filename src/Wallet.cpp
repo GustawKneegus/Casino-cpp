@@ -20,7 +20,7 @@ void Wallet::add(int amount) {
     balance += amount;
 }
 
-void Wallet::withdraw(int amount) {
+void Wallet::withdraw(int amount) {  //obsluga wyjatkow
     if (amount <= 0) {
         throw InvalidInputException();
     }
